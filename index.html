@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teoría de la Relación Jurídica y Derecho de la Persona</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --navy: #0A1628;
+    --navy-mid: #122040;
+    --navy-light: #1E3560;
+    --cream: #F8F4EC;
+    --white: #FFFFFF;
+    --text-light: #A8B8D0;
+    --accent-red: #C0392B;
+    --accent-teal: #1ABC9C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── CURSOR ─── */
+  body { cursor: none; }
+  #cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  #cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1.5px solid var(--gold-light); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.35s cubic-bezier(.17,.67,.35,1.2);
+    opacity: 0.6;
+  }
+  a:hover ~ #cursor, button:hover ~ #cursor { transform: translate(-50%,-50%) scale(2.5); }
+
+  /* ─── PARTICLES ─── */
+  #particles { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+  .particle {
+    position: absolute; width:2px; height:2px;
+    background: var(--gold); border-radius:50%; opacity:0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { opacity:0; transform: translateY(100vh) scale(0); }
+    10% { opacity:0.6; }
+    90% { opacity:0.2; }
+    100% { opacity:0; transform: translateY(-10vh) scale(1.5); }
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 50%, #1a2d55 0%, #0A1628 60%);
+  }
+  .hero-bg-line {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    background-image: repeating-linear-gradient(
+      -45deg, transparent, transparent 40px,
+      rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold); font-size: 0.75rem;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease forwards;
+    opacity: 0;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    animation: fadeInUp 1s ease 0.3s forwards;
+    opacity: 0;
+  }
+  .hero-title span { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300; font-style: italic;
+    color: var(--text-light); margin-top: 1rem;
+    animation: fadeInUp 1s ease 0.5s forwards;
+    opacity: 0;
+  }
+  .hero-catedra {
+    margin-top: 0.5rem; color: var(--gold-light);
+    font-size: 1rem; letter-spacing: 0.1em;
+    animation: fadeInUp 1s ease 0.7s forwards;
+    opacity: 0;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--text-light); font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 1.5s forwards; opacity: 0;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 1.5s ease infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,22,40,0.0);
+    transition: all 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(10,22,40,0.97);
+    border-bottom-color: rgba(201,168,76,0.2);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--text-light); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content:''; position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── MODULES ─── */
+  .modules-nav {
+    display: flex; gap: 1rem; justify-content: center;
+    padding: 3rem 2rem 1rem; flex-wrap: wrap;
+  }
+  .mod-btn {
+    cursor: none;
+    background: transparent; border: 1px solid rgba(201,168,76,0.3);
+    color: var(--text-light); padding: 0.6rem 1.5rem;
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .mod-btn:hover, .mod-btn.active {
+    background: var(--gold); border-color: var(--gold);
+    color: var(--navy); font-weight: 600;
+  }
+
+  /* ─── CONTENT ─── */
+  .section-container {
+    max-width: 1200px; margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  /* ─── UNIT CARD ─── */
+  .unit-section {
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .unit-section:hover { border-color: rgba(201,168,76,0.4); }
+
+  .unit-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 2rem; cursor: none;
+    background: rgba(255,255,255,0.02);
+    transition: background 0.3s;
+  }
+  .unit-header:hover { background: rgba(201,168,76,0.05); }
+
+  .unit-header-left { display: flex; align-items: center; gap: 1.5rem; }
+  .unit-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--gold); opacity: 0.3;
+    line-height: 1;
+  }
+  .unit-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--white);
+    font-weight: 700;
+  }
+  .unit-subtitle {
+    font-size: 0.75rem; color: var(--text-light);
+    letter-spacing: 0.05em; margin-top: 0.2rem;
+  }
+  .unit-toggle {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: transparent; color: var(--gold);
+    font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    cursor: none; transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .unit-toggle:hover { background: var(--gold); color: var(--navy); }
+  .unit-toggle.open { transform: rotate(45deg); background: var(--gold); color: var(--navy); }
+
+  .unit-content {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4,0,0.2,1);
+    background: rgba(255,255,255,0.01);
+  }
+  .unit-content.open { max-height: 9000px; }
+  .unit-content-inner { padding: 2rem; }
+
+  /* ─── TOPIC CARDS ─── */
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+    gap: 1rem; margin-top: 1rem;
+  }
+  .topic-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px; padding: 1.5rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .topic-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+    transition: height 0.4s ease;
+  }
+  .topic-card:hover { background: rgba(201,168,76,0.06); transform: translateY(-2px); }
+  .topic-card:hover::before { height: 100%; }
+
+  .topic-num {
+    font-size: 0.7rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--white);
+    font-weight: 700; margin-bottom: 0.75rem; line-height: 1.3;
+  }
+  .topic-body {
+    font-size: 0.82rem; color: var(--text-light);
+    line-height: 1.7;
+  }
+  .topic-body strong { color: var(--cream); }
+
+  /* ─── EXAMPLE BOX ─── */
+  .example-box {
+    margin-top: 1rem;
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 1rem 1.2rem;
+  }
+  .example-label {
+    font-size: 0.65rem; color: var(--gold);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .example-text { font-size: 0.82rem; color: var(--cream); line-height: 1.6; }
+
+  /* ─── LAW TAG ─── */
+  .law-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light); font-size: 0.65rem;
+    padding: 0.15rem 0.5rem; border-radius: 2px;
+    margin: 0.15rem; letter-spacing: 0.05em;
+  }
+
+  /* ─── FULL TOPIC (wide) ─── */
+  .topic-full {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px; padding: 1.5rem 2rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .topic-full::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+    transition: height 0.4s ease;
+  }
+  .topic-full:hover { background: rgba(201,168,76,0.04); }
+  .topic-full:hover::before { height: 100%; }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 2rem 0;
+  }
+
+  /* ─── PROGRESS ─── */
+  .progress-bar-wrap {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+  }
+  .progress-bar {
+    height: 100%; width: 0;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-light));
+    transition: width 0.1s linear;
+  }
+
+  /* ─── SEARCH ─── */
+  .search-container {
+    max-width: 600px; margin: 0 auto 2rem;
+    position: relative;
+  }
+  .search-input {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px; padding: 0.9rem 1.2rem 0.9rem 3rem;
+    color: var(--cream); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .search-input:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+  .search-input::placeholder { color: var(--text-light); }
+  .search-icon {
+    position: absolute; left: 1rem; top: 50%;
+    transform: translateY(-50%); color: var(--gold); font-size: 1rem;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center; padding: 4rem 2rem 1rem;
+  }
+  .section-label {
+    font-size: 0.7rem; color: var(--gold);
+    letter-spacing: 0.3em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--white); line-height: 1.2;
+  }
+  .section-title span { color: var(--gold); font-style: italic; }
+
+  /* ─── STATS ─── */
+  .stats-row {
+    display: flex; gap: 2rem; justify-content: center;
+    flex-wrap: wrap; padding: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    margin: 3rem 0;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--gold); font-weight: 900;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.1em; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown {
+    from { opacity:0; transform: translateY(-20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+  .reveal {
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    color: var(--text-light); font-size: 0.8rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ─── TOOLTIP ─── */
+  [data-tip] { position: relative; }
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 120%; left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy-mid); border: 1px solid var(--gold);
+    color: var(--cream); font-size: 0.72rem; padding: 0.4rem 0.7rem;
+    border-radius: 3px; white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; z-index: 10;
+  }
+  [data-tip]:hover::after { opacity: 1; }
+
+  /* ─── MODULE TOGGLE ─── */
+  .module-panel { display: none; }
+  .module-panel.active { display: block; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:768px){
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .topics-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Progress bar -->
+<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">⚖ Derecho Civil</div>
+  <div class="nav-links">
+    <a href="#modulo1">Módulo I</a>
+    <a href="#modulo2">Módulo II</a>
+    <a href="#modulo3">Módulo III</a>
+    <a href="#modulo4">Módulo IV</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div style="position:relative;z-index:1;padding:2rem;">
+    <div class="hero-badge">Programa de Estudio · Cátedra "B"</div>
+    <h1 class="hero-title">Teoría de la<br><span>Relación Jurídica</span><br>y Derecho de la Persona</h1>
+    <p class="hero-subtitle">Derecho Civil Argentino · Código Civil y Comercial de la Nación</p>
+    <p class="hero-catedra">Módulos I — IV · 9 Unidades Temáticas</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row reveal">
+  <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Módulos</div></div>
+  <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Unidades</div></div>
+  <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Temas</div></div>
+  <div class="stat-item"><div class="stat-num">26.994</div><div class="stat-label">Ley CCyC N°</div></div>
+</div>
+
+<!-- MODULE NAV -->
+<div class="section-header reveal">
+  <div class="section-label">Navegación por módulos</div>
+  <h2 class="section-title">Elige tu <span>Módulo</span></h2>
+</div>
+<div class="modules-nav reveal">
+  <button class="mod-btn active" onclick="showModule('m1',this)">Módulo I · Conceptos Fundamentales</button>
+  <button class="mod-btn" onclick="showModule('m2',this)">Módulo II · La Persona</button>
+  <button class="mod-btn" onclick="showModule('m3',this)">Módulo III · Capacidad</button>
+  <button class="mod-btn" onclick="showModule('m4',this)">Módulo IV · Atributos y Registros</button>
+</div>
+
+<!-- SEARCH -->
+<div class="section-container">
+<div class="search-container reveal">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" id="searchInput" type="text" placeholder="Buscar un tema, artículo o concepto..." oninput="searchTopics(this.value)">
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- MÓDULO I -->
+<!-- ════════════════════════════════════════ -->
+<div id="m1" class="module-panel active" id="modulo1">
+
+  <!-- UNIDAD 1 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">01</div>
+        <div>
+          <div class="unit-title">Conceptos Fundamentales del Derecho</div>
+          <div class="unit-subtitle">Derecho, moral, codificación, fuentes, interpretación</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 1</div>
+            <div class="topic-title">Concepto de Derecho</div>
+            <div class="topic-body">
+              El Derecho como fenómeno jurídico se estudia desde tres dimensiones: <strong>normológica</strong> (la norma), <strong>axiológica</strong> (los valores) y <strong>dikelógica</strong> (la justicia). Distinguimos el <em>derecho natural</em> del <em>derecho positivo</em>; el <em>derecho objetivo</em> (norma) del <em>derecho subjetivo</em> (facultad). Las ramas del derecho objetivo positivo son: <strong>público y privado</strong>.
+            </div>
+            <div class="example-box">
+              <div class="example-label">🏛 Ejemplo real</div>
+              <div class="example-text">El art. 1 del CCyCN establece que los casos deben resolverse según las leyes, los usos y costumbres, y los principios jurídicos — esto refleja la dimensión normológica del derecho.</div>
+            </div>
+            <div style="margin-top:0.8rem;">
+              <span class="law-tag">CCyCN</span>
+              <span class="law-tag">Art. 1</span>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 2</div>
+            <div class="topic-title">Derecho y Moral</div>
+            <div class="topic-body">
+              Vinculaciones entre el positivismo jurídico y el iusnaturalismo. El Derecho y la Justicia: la ley injusta en su fórmula <em>"en general o solo en su aplicación al caso"</em>. Casos donde la ley es formalmente válida pero moralmente cuestionable.
+            </div>
+            <div class="example-box">
+              <div class="example-label">⚖ Ejemplo real</div>
+              <div class="example-text">La fórmula de Radbruch: si una ley es "intolerablemente injusta", deja de ser derecho. Aplicado en Argentina con leyes de la dictadura anuladas retroactivamente.</div>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 3</div>
+            <div class="topic-title">Derecho Civil y Comercial</div>
+            <div class="topic-body">
+              Concepto; origen; evolución histórica; desmembramientos; carácter de derecho común y residual. <strong>Unificación civil y comercial</strong>. Constitucionalización del Derecho Privado. Impacto del derecho internacional de los derechos humanos. Conexión con ciencias sociales: historia, economía, sociología, medicina y nuevas tecnologías.
+            </div>
+            <div class="example-box">
+              <div class="example-label">📋 Ejemplo real</div>
+              <div class="example-text">El CCyCN (Ley 26.994, vigente desde 2015) unificó el Código Civil de Vélez Sarsfield y el Código de Comercio en un solo cuerpo normativo, incorporando tratados de DDHH como fuente directa.</div>
+            </div>
+            <div style="margin-top:0.8rem;">
+              <span class="law-tag">Ley 26.994</span>
+              <span class="law-tag">CCyCN 2015</span>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 4</div>
+            <div class="topic-title">Codificación</div>
+            <div class="topic-body">
+              Concepto; diferencias con recopilación y consolidación. Ventajas e inconvenientes. <strong>Polémica Thiébaut-Savigny</strong>. Descodificación, Recodificación y los <em>microsistemas normativos</em>: normas integrativas, complementarias y transitorias. Fundamento del Anteproyecto.
+            </div>
+            <div class="example-box">
+              <div class="example-label">📚 Ejemplo real</div>
+              <div class="example-text">Las leyes de Defensa del Consumidor (24.240) y de Contrato de Trabajo son "microsistemas" que conviven con el CCyCN — caso clásico de descodificación regulada.</div>
+            </div>
+            <div style="margin-top:0.8rem;">
+              <span class="law-tag">Ley 27.077</span>
+              <span class="law-tag">Art. 257–259</span>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 5</div>
+            <div class="topic-title">La Relación Jurídica como contenido básico</div>
+            <div class="topic-body">
+              Concepto y elementos comunes: <strong>sujeto, objeto y causa</strong>. Ejemplos. Clasificación de derechos: <em>individuales</em> (art. 14 inc. a), <em>de incidencia colectiva</em> (art. 14 inc. b), y derechos de las <em>comunidades indígenas</em> (art. 18). Legitimación extraordinaria. Bienes colectivos (art. 43 CN).
+            </div>
+            <div class="example-box">
+              <div class="example-label">🌿 Ejemplo real</div>
+              <div class="example-text">La contaminación de un río afecta derechos de incidencia colectiva (art. 14 inc. b). Cualquier habitante puede iniciar acción de amparo ambiental (art. 43 CN) — legitimación extraordinaria en acción.</div>
+            </div>
+            <div style="margin-top:0.8rem;">
+              <span class="law-tag">Art. 14</span><span class="law-tag">Art. 18</span><span class="law-tag">Art. 43 CN</span><span class="law-tag">Ley 26.994</span>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 6</div>
+            <div class="topic-title">Ejercicio de los Derechos — Buena Fe y Abuso</div>
+            <div class="topic-body">
+              <strong>Principio general de buena fe</strong> (art. 9): buena apariencia, lealtad, diligencia. Funciones (arts. 729, 961, 991, 1918, 1919). <strong>Abuso del derecho</strong> (art. 10): principio general, límite interno, situaciones abusivas. <strong>Abuso de posición dominante</strong> (art. 11). <strong>Fraude a la ley</strong> (art. 12). <strong>Orden público</strong>. Legítima defensa y estado de necesidad (arts. 1718).
+            </div>
+            <div class="example-box">
+              <div class="example-label">⚡ Ejemplo real</div>
+              <div class="example-text">Un propietario que tapa ventanas del vecino solo para molestarle ejerce su derecho abusivamente (art. 10 CCyCN). Los tribunales pueden ordenar demolerlas aunque la ley le dé ese "derecho".</div>
+            </div>
+            <div style="margin-top:0.8rem;">
+              <span class="law-tag">Art. 9</span><span class="law-tag">Art. 10</span><span class="law-tag">Art. 11</span><span class="law-tag">Art. 12</span><span class="law-tag">Art. 1718</span>
+            </div>
+          </div>
+
+        </div><!-- /topics-grid -->
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIDAD 2 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">02</div>
+        <div>
+          <div class="unit-title">Fuentes del Derecho Privado e Interpretación</div>
+          <div class="unit-subtitle">Ley, costumbre, jurisprudencia, doctrina, equidad, interpretación</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+
+        <div class="topics-grid">
+          <div class="topic-card">
+            <div class="topic-num">A — Fuentes</div>
+            <div class="topic-title">1. Fuentes y Aplicación</div>
+            <div class="topic-body">Fuentes formales y materiales. Preeminencia del Derecho Argentino. <strong>Constitución Nacional</strong> y Tratados de DDHH. Relevancia de los Tratados de Derechos Humanos (art. 75 inc. 22 CN).</div>
+            <div class="example-box">
+              <div class="example-label">🌐 Ejemplo real</div>
+              <div class="example-text">La CIDH (Convención Interamericana de DDHH) tiene jerarquía constitucional en Argentina desde 1994 — una sentencia de la Corte IDH obliga a los jueces a inaplicar leyes internas contrarias.</div>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">A — Fuentes</div>
+            <div class="topic-title">2. La Ley</div>
+            <div class="topic-body">Formación, sanción, publicación. Leyes imperativas y supletorias (art. 960). <em>Vacatio legis</em>: vigencia inmediata y diferida (art. 5). Leyes rígidas y flexibles. <strong>Principio de inexcusabilidad</strong> (art. 8). Renuncia a la ley (arts. 13, 944).</div>
+            <div class="example-box">
+              <div class="example-label">📰 Ejemplo real</div>
+              <div class="example-text">"Nadie puede alegar ignorancia de la ley" (art. 8 CCyCN). Aunque una persona no conozca la norma sobre plazos de prescripción, ésta corre igualmente en su contra.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 5</span><span class="law-tag">Art. 8</span><span class="law-tag">Art. 960</span><span class="law-tag">Art. 2535</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">A — Fuentes</div>
+            <div class="topic-title">3–8. Costumbre, Jurisprudencia, Doctrina, Equidad, Derecho Comparado y Principios</div>
+            <div class="topic-body">La <strong>costumbre</strong>: concepto, elementos, clases. La <strong>jurisprudencia</strong>: obligatoriedad formal y espiritual; sistema del common law. La <strong>doctrina</strong> e importancia. La <strong>equidad</strong> incluida en CCyCN (arts. 332, 771, 794, 804, 1718). Los <strong>principios generales del derecho</strong>: concepto, funciones.</div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">B — Interpretación</div>
+            <div class="topic-title">Interpretación y Argumentación</div>
+            <div class="topic-body">
+              <strong>Tipos:</strong> a) Legislativa (controversia, retroactividad); b) Judicial (límites constitucionales, deber de resolver art. 3); c) Doctrinaria. <strong>Métodos clásicos y modernos</strong>: colisión de intereses, principios, criterios (cronológico, jerárquico, especialidad). Mandato de coherencia.
+            </div>
+            <div class="example-box">
+              <div class="example-label">🔎 Ejemplo real</div>
+              <div class="example-text">El art. 3 CCyCN prohíbe a los jueces negarse a resolver (non liquet). Si una ley es ambigua sobre daños ambientales, el juez debe interpretar por analogía con la normativa ambiental (Ley 25.675).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 2</span><span class="law-tag">Art. 3</span><span class="law-tag">Art. 6</span><span class="law-tag">Art. 2537</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">B — Interpretación</div>
+            <div class="topic-title">Eficacia Temporal de la Ley</div>
+            <div class="topic-body">
+              Análisis del <strong>art. 7</strong>: retroactividad e irretroactividad. Aplicación inmediata vs. diferida. Caso particular en Derecho Penal y del Consumidor. Procedencia de la norma retroactiva más favorable. Modificación de plazos de prescripción (art. 2537). Efectos territoriales y extraterritoriales. Cómputo de intervalos (art. 6).
+            </div>
+            <div class="example-box">
+              <div class="example-label">⏳ Ejemplo real</div>
+              <div class="example-text">Si en el año 2 del proceso el plazo de prescripción se reduce de 5 a 3 años, el art. 2537 dispone que se aplica la nueva ley, contando desde la entrada en vigencia, salvo que el plazo original ya esté más próximo a cumplirse.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /m1 -->
+
+<!-- ════════════════════════════════════════ -->
+<!-- MÓDULO II -->
+<!-- ════════════════════════════════════════ -->
+<div id="m2" class="module-panel" id="modulo2">
+
+  <!-- UNIDAD 3 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">03</div>
+        <div>
+          <div class="unit-title">La Relación Jurídica: Persona</div>
+          <div class="unit-subtitle">Sujeto, persona humana, nasciturus, genética, atributos</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 1</div>
+            <div class="topic-title">El Sujeto de la Relación Jurídica</div>
+            <div class="topic-body">Concepto jurídico de persona. La razón de ser de la relación jurídica. Clasificación: <strong>a) persona humana</strong> y <strong>b) persona jurídica</strong> (art. 141).</div>
+            <div class="example-box">
+              <div class="example-label">👤 Ejemplo real</div>
+              <div class="example-text">Una S.A. (Sociedad Anónima) es persona jurídica privada (art. 148 CCyCN): tiene patrimonio propio, puede contratar, ser demandada y tener domicilio independiente de sus socios.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 141</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 2</div>
+            <div class="topic-title">Persona Humana</div>
+            <div class="topic-body">Persona y ser humano. El valor trascendente de la persona. Evolución histórica. Caracteres del concepto en diversos períodos. La <strong>igualdad civil</strong>.</div>
+            <div class="example-box">
+              <div class="example-label">🌍 Ejemplo real</div>
+              <div class="example-text">En el derecho romano existían esclavos que carecían de personalidad jurídica. La evolución llevó a reconocer que todo ser humano, por el solo hecho de nacer, es persona (art. 19 CCyCN).</div>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 3</div>
+            <div class="topic-title">Comienzo de la Existencia — Nasciturus</div>
+            <div class="topic-body">Definición y naturaleza del <strong><em>nasciturus</em></strong>: criterios y consecuencias jurídicas. Duración del embarazo. Época de la concepción (art. 20): concepto, diferencias, plazos, presunción.</div>
+            <div class="example-box">
+              <div class="example-label">👶 Ejemplo real</div>
+              <div class="example-text">Una persona fallece en accidente dejando a su cónyuge embarazada. El nasciturus ya concebido tiene capacidad para adquirir derechos hereditarios (art. 21 CCyCN), aunque sujetos a la condición de que nazca con vida.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 19</span><span class="law-tag">Art. 20</span><span class="law-tag">Art. 21</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 4</div>
+            <div class="topic-title">Genética y Derecho</div>
+            <div class="topic-body">Técnicas de <strong>reproducción humana asistida</strong>. Naturaleza jurídica de gametos y del "embrión". Cuestiones jurídicas y morales implicadas. Análisis de la <strong>Ley 26.862</strong> y decreto reglamentario n° 956/2013. Norma transitoria 2ª y 3ª del art. 9 (Ley 26.994).</div>
+            <div class="example-box">
+              <div class="example-label">🔬 Ejemplo real</div>
+              <div class="example-text">Una pareja congela embriones in vitro. Ante una separación, surge el conflicto: ¿quién decide su destino? La Ley 26.862 establece que ambos deben consentir — y ese consentimiento es revocable antes de la implantación.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Ley 26.862</span><span class="law-tag">Dec. 956/2013</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 5</div>
+            <div class="topic-title">Persona Nacida con Vida</div>
+            <div class="topic-body">Presunción <em>iuris tantum</em> (art. 21). <strong>Nacimiento sin vida</strong>: inscripción (Ley 26.413). Personalidad condicionada a la adquisición de derechos. Nacimiento de varios hijos en un solo parto. Protección legal del <em>nasciturus</em>: representación necesaria (art. 101 inc. a).</div>
+            <div class="example-box">
+              <div class="example-label">🏥 Ejemplo real</div>
+              <div class="example-text">Mellizos nacen con 5 minutos de diferencia: el primero sobrevive, el segundo no. Si hay herencia de por medio, el primero adquiere derechos hereditarios — el orden de nacimiento puede ser determinante.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 21</span><span class="law-tag">Ley 26.413</span><span class="law-tag">Art. 101</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 6</div>
+            <div class="topic-title">Los Atributos de la Persona</div>
+            <div class="topic-body">Concepto, enumeración y caracteres: <strong>necesarios, únicos, inalienables, imprescriptibles, innatos</strong>. Diferencia con los <em>derechos de la personalidad</em>. Los atributos son: nombre, capacidad, domicilio, estado, patrimonio (para personas jurídicas).</div>
+            <div class="example-box">
+              <div class="example-label">🪪 Ejemplo real</div>
+              <div class="example-text">Nadie puede renunciar a su nombre o venderlo (inalienable). Aunque un artista use un seudónimo, su nombre civil sigue siendo su atributo jurídico inamovible.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIDAD 4 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">04</div>
+        <div>
+          <div class="unit-title">Derechos Personalismos y Bioética</div>
+          <div class="unit-subtitle">Vida, integridad, imagen, honor, intimidad, libertad, bioética</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">A — Derechos Personalismos</div>
+            <div class="topic-title">1. Derechos Personalismos: Concepto y Caracteres</div>
+            <div class="topic-body">Incorporación al CCyCN. La <strong>dignidad e inviolabilidad de la persona humana</strong> (art. 51). Afectaciones a la dignidad, protección jurídica (art. 52). Disposición de derechos personalismos (art. 55).</div>
+            <div class="example-box">
+              <div class="example-label">🛡 Ejemplo real</div>
+              <div class="example-text">Una persona puede donar uno de sus riñones (disposición del cuerpo, art. 56), pero no puede vendérselo — la mercantilización del cuerpo viola la dignidad (art. 17 CCyCN).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 51</span><span class="law-tag">Art. 52</span><span class="law-tag">Art. 55</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">A — Derechos Personalismos</div>
+            <div class="topic-title">2. Derecho a la Vida</div>
+            <div class="topic-body">Análisis de la <strong>Ley 26.742</strong> de "Muerte digna" y <strong>Ley 26.529</strong> sobre Derechos del Paciente. Autonomía del paciente y consentimiento informado.</div>
+            <div class="example-box">
+              <div class="example-label">💊 Ejemplo real</div>
+              <div class="example-text">Un paciente terminal puede rechazar tratamientos que prolonguen artificialmente su vida (Ley 26.742). Los médicos deben respetar esa decisión aunque sea contraria a su criterio clínico.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Ley 26.742</span><span class="law-tag">Ley 26.529</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">A — Derechos Personalismos</div>
+            <div class="topic-title">3. Derecho a la Integridad Corporal</div>
+            <div class="topic-body">Bien jurídico protegido. El cuerpo humano (art. 17). Su tratamiento como cosa, bien, objeto del derecho. El cuerpo vivo y sus partes. Actos peligrosos (art. 54). Actos de disposición sobre el propio cuerpo (art. 56). <strong>Prácticas prohibidas</strong> (art. 57). Investigaciones en seres humanos (art. 58). <strong>Consentimiento informado</strong> (arts. 59, Ley 26.529). Directivas médicas anticipadas (art. 60). El cadáver y exequias (art. 61). Trasplante de órganos (Ley 27.447). Prácticas esterilizantes (Ley 26.130).</div>
+            <div class="example-box">
+              <div class="example-label">🏥 Ejemplo real</div>
+              <div class="example-text">Bajo la Ley 27.447 (2018), en Argentina rige el "opt-out": todos somos donantes de órganos salvo que hayamos manifestado oposición en vida. Es la "ley Justina", aprobada en honor a Justina Lo Cane.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 17</span><span class="law-tag">Art. 56-61</span><span class="law-tag">Ley 27.447</span><span class="law-tag">Ley 26.130</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">A — Derechos Personalismos</div>
+            <div class="topic-title">4. Imagen, Honor, Vida Privada e Identidad</div>
+            <div class="topic-body"><strong>Derecho a la imagen</strong> (art. 53). <strong>Derecho al honor</strong>. <strong>Vida privada e intimidad</strong> (art. 1770). <strong>Acusación calumniosa</strong> (art. 1771). El <em>"habeas data"</em>: noción (art. 43 CN). Ley 25.326 de Protección de Datos Personales. <strong>Derecho a la identidad</strong>.</div>
+            <div class="example-box">
+              <div class="example-label">📸 Ejemplo real</div>
+              <div class="example-text">Un influencer usa la foto de una persona famosa para publicitar productos sin autorización. Viola el art. 53 CCyCN (derecho a la imagen): la víctima puede reclamar daños y cese del uso.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 53</span><span class="law-tag">Art. 1770</span><span class="law-tag">Art. 43 CN</span><span class="law-tag">Ley 25.326</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">A — Derechos Personalismos</div>
+            <div class="topic-title">5. Libertad, Igualdad y No Discriminación</div>
+            <div class="topic-body">La <strong>Ley 23.592</strong> sobre actos discriminatorios. Consecuencias jurídicas de la discriminación: nulidad del acto, daño moral, daño punitivo.</div>
+            <div class="example-box">
+              <div class="example-label">🏳️‍🌈 Ejemplo real</div>
+              <div class="example-text">Un empleador que despide a alguien por su orientación sexual puede ser condenado bajo la Ley 23.592 a reinstalar al trabajador y pagar daño moral agravado.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Ley 23.592</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">B — Bioética</div>
+            <div class="topic-title">Bioética: Concepto y Relación con los Derechos Personalismos</div>
+            <div class="topic-body">Concepto. Ámbito de actuación. Su relación con los derechos personalismos: eutanasia, aborto, manipulación genética, experimentación con embriones, inteligencia artificial y bioderecho.</div>
+            <div class="example-box">
+              <div class="example-label">🧬 Ejemplo real</div>
+              <div class="example-text">El debate sobre edición genética con CRISPR en embriones humanos enfrenta la bioética (beneficio potencial para enfermedades hereditarias) con el derecho a la identidad genética y la dignidad del nasciturus.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /m2 -->
+
+<!-- ════════════════════════════════════════ -->
+<!-- MÓDULO III -->
+<!-- ════════════════════════════════════════ -->
+<div id="m3" class="module-panel" id="modulo3">
+
+  <!-- UNIDAD 5 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">05</div>
+        <div>
+          <div class="unit-title">Capacidad en General</div>
+          <div class="unit-subtitle">Capacidad de derecho, de ejercicio, incapacidades, discernimiento</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 1</div>
+            <div class="topic-title">Capacidad — Concepto General</div>
+            <div class="topic-body">La capacidad como <strong>atributo de la personalidad</strong>. Capacidad civil y política; legislación aplicable a cada una. <strong>Igualdad ante la ley en ambas capacidades</strong>. Principios consagrados en normas supralegales: CN (art. 75 inc. 22) — Tratados Internacionales: CADH, leyes 23.054, 23.849, 24.632, 23.280, 26.378, 27.044, 26.485. Menores, capacidad progresiva. Incapaces de ejercicio, capacidad de ejercicio restringida.</div>
+            <div class="example-box">
+              <div class="example-label">⚖ Ejemplo real</div>
+              <div class="example-text">La CADH reconoce la igualdad ante la ley sin distinción por edad. El CCyCN incorporó la "capacidad progresiva" del menor: a más edad y madurez, más autonomía (ej: consentir tratamientos médicos a los 16 años, art. 26).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 75 inc.22 CN</span><span class="law-tag">Ley 23.054</span><span class="law-tag">Ley 26.485</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 2</div>
+            <div class="topic-title">Capacidad de Derecho</div>
+            <div class="topic-body">Concepto. Necesidad de su existencia (art. 22). La capacidad de derecho en toda persona. La cuestión de grados. <strong>Diferencia con la identidad</strong>.</div>
+            <div class="example-box">
+              <div class="example-label">📖 Ejemplo real</div>
+              <div class="example-text">Un juez no puede comprar bienes sometidos a su decisión (art. 1002 inc. a CCyCN) — tiene capacidad de derecho genérica, pero la ley le priva de ella para ese acto específico.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 22</span><span class="law-tag">Art. 1002</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 3</div>
+            <div class="topic-title">Privación o Limitaciones a la Capacidad</div>
+            <div class="topic-body">Concepto. Ejemplos. Necesidad de separar los casos de <strong>falta de legitimación</strong> (arts. 1001, 1002, 2482).</div>
+            <div class="example-box">
+              <div class="example-label">🚫 Ejemplo real</div>
+              <div class="example-text">El tutor no puede comprar los bienes de su pupilo (art. 120 CCyCN) — no es incapaz, sino que carece de legitimación para ese acto concreto, por conflicto de intereses.</div>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 4</div>
+            <div class="topic-title">Capacidad de Ejercicio</div>
+            <div class="topic-body">Concepto (art. 23). La capacidad de ejercicio y la validez de los actos jurídicos. Presunción de capacidad en el mayor de edad. Excepciones. La presunción de incapacidad en el menor de edad; excepciones. <strong>Capacidad de ejercicio y poder</strong>; distinción.</div>
+            <div class="example-box">
+              <div class="example-label">✍ Ejemplo real</div>
+              <div class="example-text">Un mayor de 18 años firma un contrato de alquiler: se presume con capacidad plena (art. 23). Si luego se declara su incapacidad, se analiza si tenía o no discernimiento al momento de firmar.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 23</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 5–6</div>
+            <div class="topic-title">Incapacidad de Ejercicio — Contraposición con Privaciones</div>
+            <div class="topic-body">Incapacidad de ejercicio (art. 24): necesidad de distinguir entre personas incapaces de ejercicio para ciertos actos y el "status" general. <strong>Contraposición y diferencias entre incapacidades de ejercicio y privaciones o limitaciones a la capacidad de derecho</strong>.</div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 7</div>
+            <div class="topic-title">Discernimiento</div>
+            <div class="topic-body">Concepto. Causas obstativas (arts. 260/261). Casos de capacidad de ejercicio con y sin discernimiento; de incapacidad de ejercicio con y sin discernimiento. Efectos sobre la validez de los actos jurídicos (patrimoniales y personalísimos) y sobre la <strong>responsabilidad por ilícitos</strong>.</div>
+            <div class="example-box">
+              <div class="example-label">🧠 Ejemplo real</div>
+              <div class="example-text">Un mayor de edad en estado de shock postraumático firma una venta. Aunque es capaz, actuó sin discernimiento — puede pedir la nulidad del acto por vicio de voluntad (art. 260 y 261 CCyCN).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 260</span><span class="law-tag">Art. 261</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 8–9</div>
+            <div class="topic-title">Evolución de la Mujer y Protección Legal</div>
+            <div class="topic-body"><strong>Breve reseña de la evolución de la capacidad de la mujer</strong> en el derecho argentino. Principio de no discriminación. Protección legal de los incapaces de ejercicio: representación necesaria (art. 101), Ministerio Público (art. 103), asistencia (art. 102), sistemas de apoyo (art. 43), nulidad, prescripción (art. 2543 inc. c). Organismos Administrativos conforme Ley 26.061.</div>
+            <div class="example-box">
+              <div class="example-label">👩‍⚖️ Ejemplo real</div>
+              <div class="example-text">Hasta 1968 (Ley 17.711), la mujer casada era relativamente incapaz en Argentina y necesitaba autorización del marido para trabajar o contratar. Hoy tiene plena capacidad e igualdad jurídica garantizada por la CN.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 101</span><span class="law-tag">Art. 102</span><span class="law-tag">Art. 103</span><span class="law-tag">Art. 43</span><span class="law-tag">Ley 26.061</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIDAD 6 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">06</div>
+        <div>
+          <div class="unit-title">Personas Incapaces de Ejercicio</div>
+          <div class="unit-subtitle">Menores, emancipación, capacidad restringida, inhabilitado</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 1</div>
+            <div class="topic-title">Personas por Nacer — El Embrión No Implantado</div>
+            <div class="topic-body">Personas por nacer (art. 24 inc. a). <strong>Embrión no implantado</strong>: extensión de su capacidad de derecho relativa. Ejemplos (art. 2279).</div>
+            <div class="example-box">
+              <div class="example-label">🧫 Ejemplo real</div>
+              <div class="example-text">Un embrión criopreservado puede ser destinatario de una herencia testamentaria (art. 2279 CCyCN), aunque su capacidad es relativa y condicionada a la implantación exitosa y nacimiento con vida.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 24</span><span class="law-tag">Art. 2279</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 2</div>
+            <div class="topic-title">Menor de Edad y Adolescente</div>
+            <div class="topic-body">Ejercicio de derechos (arts. 24 inc. b y 25). Regla general. Excepciones permitidas por el ordenamiento jurídico (art. 639 inc. a). Situación de conflicto de intereses con sus representantes legales (art. 677). Derecho a ser oído. Decisiones sobre su persona. Diferencias en la aptitud para decidir tratamientos no invasivos e invasivos en el adolescente entre 13 y 16 años y a partir de los 16 años (art. 26). <strong>Leyes 26.529 y 26.061</strong>.</div>
+            <div class="example-box">
+              <div class="example-label">🧒 Ejemplo real</div>
+              <div class="example-text">Un adolescente de 16 años puede consentir autónomamente una cirugía (art. 26 CCyCN). Si tiene 14 años y sus padres se oponen a un tratamiento médico no invasivo que el menor desea, el juez ponderará la opinión del menor.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 25</span><span class="law-tag">Art. 26</span><span class="law-tag">Art. 639</span><span class="law-tag">Ley 26.529</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 3</div>
+            <div class="topic-title">Menor con Título Habilitante</div>
+            <div class="topic-body">Concepto de título habilitante (art. 30). Capacidad laboral en la Ley 26.390 sobre prohibición del trabajo infantil y protección del trabajo adolescente.</div>
+            <div class="example-box">
+              <div class="example-label">🎓 Ejemplo real</div>
+              <div class="example-text">Un menor de 17 años con título de técnico puede ejercer libremente su profesión y administrar los bienes adquiridos con su trabajo (art. 30 CCyCN), sin necesitar autorización parental para esos actos.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 30</span><span class="law-tag">Ley 26.390</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 4</div>
+            <div class="topic-title">Cesación de la Incapacidad — Emancipación</div>
+            <div class="topic-body">Causas: a) Mayoría de edad (art. 25). Momento, efectos; capacidad del mayor de edad vs. emancipado. b) Emancipación por matrimonio (art. 27): requisitos; efectos de la falta de autorización; irrevocabilidad; efectos de la nulidad del matrimonio de buena y mala fe.</div>
+            <div class="example-box">
+              <div class="example-label">💍 Ejemplo real</div>
+              <div class="example-text">Un menor de 17 años contrae matrimonio con autorización judicial. Queda emancipado (art. 27): puede administrar su patrimonio, pero no puede disponer de bienes recibidos a título gratuito sin autorización judicial (art. 28).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 25</span><span class="law-tag">Art. 27</span><span class="law-tag">Art. 28</span><span class="law-tag">Art. 29</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 6</div>
+            <div class="topic-title">Capacidad Restringida e Incapacidad de Ejercicio</div>
+            <div class="topic-body">Restricciones: a) Reglas generales (art. 31). <strong>Sistema normativo actual</strong>: cambio de paradigma. Evolución. b) Personas con capacidad restringida e incapacidad (arts. 32, 1° párr.). <strong>Sistemas de apoyo</strong> (arts. 32, 43). Personas que pueden ser declaradas incapaces. Requisitos. Designación de curador (art. 32 últ. párr.).</div>
+            <div class="example-box">
+              <div class="example-label">♿ Ejemplo real</div>
+              <div class="example-text">Una persona con esquizofrenia leve puede tener capacidad restringida solo para actos de disposición (no para administración). Se le designa un "apoyo" — no un curador que actúe en su lugar, sino alguien que le asista en su toma de decisiones.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 31</span><span class="law-tag">Art. 32</span><span class="law-tag">Art. 43</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 7</div>
+            <div class="topic-title">Reglas Procesales para la Declaración de Incapacidad</div>
+            <div class="topic-body">Personas legitimadas (art. 33). Competencia (art. 36). Medidas cautelares (art. 34). Entrevista personal (art. 35). Intervención del interesado (art. 36). Dictamen del equipo interdisciplinario (art. 37). Sentencia: contenido (art. 37). Alcances (art. 38). Registro (art. 39). Efecto contra terceros. Revisión. Papel del Ministerio Público (art. 40). <strong>Concordancia con Ley 26.657</strong> (Ley Nacional de Salud Mental). Internación. <strong>CCyCN arts. 41 y 42</strong>.</div>
+            <div class="example-box">
+              <div class="example-label">🏛 Ejemplo real</div>
+              <div class="example-text">Para declarar la incapacidad de una persona, el juez DEBE entrevistarla personalmente (art. 35 CCyCN). Sin esa entrevista, la sentencia es nula — garantía fundamental de la Convención sobre Derechos de Personas con Discapacidad (ONU).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 33-47</span><span class="law-tag">Ley 26.657</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 8</div>
+            <div class="topic-title">Actos de Persona Incapaz o con Capacidad Restringida</div>
+            <div class="topic-body">Actos posteriores a la inscripción de la sentencia: nulidad. Actos anteriores. Posibilidad de declaración de nulidad. Requisitos. Nulidad pedida en vida (art. 45). Nulidad pedida por herederos (art. 46).</div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 9</div>
+            <div class="topic-title">El Inhabilitado — Pródigo</div>
+            <div class="topic-body">Requisitos para su inhabilitación (art. 48). Enumeración de las personas protegidas por la ley. Efectos: designación de un apoyo (art. 49). Asistencia. Contenido de la sentencia. Diferencia entre actos de disposición y de administración. Concordancia con art. 42 de la Ley 26.657. Cese de la inhabilitación (art. 50).</div>
+            <div class="example-box">
+              <div class="example-label">💸 Ejemplo real</div>
+              <div class="example-text">Un hombre dilapida su fortuna familiar en juego, dejando a su familia sin sustento. Sus herederos legitimarios pueden pedir su inhabilitación por prodigalidad (art. 48). Quedará asistido por un apoyo para actos de disposición, pero conserva la gestión cotidiana.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 48</span><span class="law-tag">Art. 49</span><span class="law-tag">Art. 50</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /m3 -->
+
+<!-- ════════════════════════════════════════ -->
+<!-- MÓDULO IV -->
+<!-- ════════════════════════════════════════ -->
+<div id="m4" class="module-panel" id="modulo4">
+
+  <!-- UNIDAD 7 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">07</div>
+        <div>
+          <div class="unit-title">Atributos de la Personalidad: Nombre, Estado y Domicilio</div>
+          <div class="unit-subtitle">Nombre, prenombre, cambio, estado civil, domicilio</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+
+        <div class="gold-divider"></div>
+        <div style="margin-bottom:1rem;font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);">A. Nombre</div>
+
+        <div class="topics-grid">
+          <div class="topic-card">
+            <div class="topic-num">Nombre 1</div>
+            <div class="topic-title">El Nombre — Concepto y Naturaleza</div>
+            <div class="topic-body">Concepto. Método del CCyCN. Elementos. Evolución histórica. Caracteres como atributo de la personalidad. <strong>Naturaleza jurídica dual</strong> (art. 62). Nombre civil y nombre comercial. Normas aplicables y diferencias.</div>
+            <div class="example-box">
+              <div class="example-label">🏷 Ejemplo real</div>
+              <div class="example-text">El nombre es a la vez un atributo de la personalidad (interés público) y un derecho subjetivo de la persona (interés privado). Una empresa puede tener "nombre comercial" diferente al nombre civil de su dueño.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 62</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Nombre 2</div>
+            <div class="topic-title">Prenombre y Apellido</div>
+            <div class="topic-body">Prenombre: utilidad, adquisición, elección (art. 63 inc. a); limitaciones (art. 63 inc. b); hijos adoptivos (art. 68). El <strong>apellido</strong>: utilidad, adquisición originaria y derivada (arts. 64, 626, 627 inc. d y 629). Apellido de los hijos matrimoniales, extramatrimoniales y adoptivos. Apellido de persona menor sin filiación. Casos especiales (art. 66). Apellido de los cónyuges: divorciado, viudo y en caso de matrimonio nulo (art. 67).</div>
+            <div class="example-box">
+              <div class="example-label">📝 Ejemplo real</div>
+              <div class="example-text">Según el art. 63 CCyCN, no se pueden poner nombres que sean extravagantes, ridículos o contrarios a las costumbres. Sin embargo, la ley flexibilizó esto: se admiten nombres en otras lenguas o que reflejen la identidad cultural de la persona.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 63-67</span><span class="law-tag">Art. 626</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Nombre 3</div>
+            <div class="topic-title">Cambio y Adición de Nombre</div>
+            <div class="topic-body">Principio de <strong>inmutabilidad</strong>. Cambios autorizados por la ley (art. 69): a) Sin intervención judicial; b) Con intervención judicial — remisión a la Ley 26.741 sobre derecho a la identidad de género (art. 69, 1° párr.). Proceso (art. 70). Adición de nombre (art. 64, 1° párr.). Análisis de la norma 2ª del art. 8 (Ley 26.994). <strong>Protección jurídica del nombre</strong> (art. 71): a) Acción de reclamación de nombre; b) Acciones de impugnación de nombre. La cosa juzgada. Publicación de la sentencia.</div>
+            <div class="example-box">
+              <div class="example-label">🏳️‍⚧️ Ejemplo real</div>
+              <div class="example-text">La Ley 26.743 (Identidad de Género) permite cambiar el nombre y el género en el DNI sin necesidad de cirugía ni diagnóstico médico — solo con una declaración personal ante el Registro Civil. Argentina fue pionera mundial en esto.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 69</span><span class="law-tag">Art. 71</span><span class="law-tag">Ley 26.743</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Nombre 4</div>
+            <div class="topic-title">El Seudónimo</div>
+            <div class="topic-body">Concepto. Requisitos para la protección legal. Efectos del registro del seudónimo (arts. 72 y Ley 11.723, art. 3).</div>
+            <div class="example-box">
+              <div class="example-label">🎭 Ejemplo real</div>
+              <div class="example-text">"Lali Espósito" es el seudónimo de Mariana Espósito. Si otra artista quisiera usar ese nombre artístico, la primera podría impedirlo judicialmente amparándose en el art. 72 CCyCN y la Ley 11.723 de propiedad intelectual.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gold-divider"></div>
+        <div style="margin-bottom:1rem;font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);">B. Estado</div>
+
+        <div class="topic-full">
+          <div class="topic-num">Estado</div>
+          <div class="topic-title">El Estado como Atributo de la Personalidad</div>
+          <div class="topic-body">Elementos, caracteres y efectos. El <strong>estado civil</strong>; estado de familia. Concepto. Posesión de estado: Elementos que lo configuran. Aplicabilidad de la noción de posesión de estado (arts. 197, 256, 423, 584, 591 y 597).</div>
+          <div class="example-box" style="margin-top:1rem;">
+            <div class="example-label">👨‍👩‍👧 Ejemplo real</div>
+            <div class="example-text">La "posesión de estado" permite probar la filiación aunque no haya DNI o acta: si una persona siempre fue tratada como hijo/a (trato, fama, nombre), eso configura posesión de estado de hijo (art. 584 CCyCN).</div>
+          </div>
+          <div style="margin-top:0.8rem;"><span class="law-tag">Art. 197</span><span class="law-tag">Art. 423</span><span class="law-tag">Art. 584</span><span class="law-tag">Art. 591</span></div>
+        </div>
+
+        <div class="gold-divider"></div>
+        <div style="margin-bottom:1rem;font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);">C. Domicilio</div>
+
+        <div class="topics-grid">
+          <div class="topic-card">
+            <div class="topic-num">Domicilio 1</div>
+            <div class="topic-title">Concepto y Significado de Domicilio</div>
+            <div class="topic-body">Qué es el domicilio y dónde tiene domicilio una persona. Concepto jurídico. Importancia práctica. Efectos (art. 78). Especies: general y especial; significado. Paralelo entre el domicilio real, la residencia habitual y la residencia actual o simple. <strong>Protección constitucional del domicilio</strong> (art. 18 CN). Condiciones prohibidas (art. 344 últ. párr.). Unidad y pluralidad de domicilios.</div>
+            <div class="example-box">
+              <div class="example-label">🏠 Ejemplo real</div>
+              <div class="example-text">Una persona vive en Córdoba (domicilio real), trabaja con domicilio comercial en Buenos Aires y fija domicilio contractual en Mendoza para un contrato. Tres domicilios válidos — cada uno surte efecto en su ámbito.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 73</span><span class="law-tag">Art. 78</span><span class="law-tag">Art. 18 CN</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Domicilio 3</div>
+            <div class="topic-title">Domicilio General u Ordinario</div>
+            <div class="topic-body">Concepto. Clases: a) <strong>Real o voluntario</strong> (art. 73): definición, elementos, adquisición, cambio (art. 77), pérdida, conservación, capacidad para establecerlo. Hipótesis (art. 73, 2° párr.). b) <strong>Legal</strong>: definición, caracteres, análisis del art. 74. Unidad, prelación, duración del domicilio general. c) Análisis de los arts. 2613 a 2617.</div>
+            <div class="example-box">
+              <div class="example-label">🏛 Ejemplo real</div>
+              <div class="example-text">El presidente de la Nación tiene su domicilio legal en Casa Rosada mientras esté en funciones (art. 74 CCyCN), aunque viva en otra ciudad. Un menor tiene domicilio legal en el de sus progenitores.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 73</span><span class="law-tag">Art. 74</span><span class="law-tag">Art. 77</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Domicilio 4–5</div>
+            <div class="topic-title">Domicilio Especial y de la Persona Jurídica</div>
+            <div class="topic-body">Domicilio de la persona jurídica privada: domicilio general y especial legal (art. 152). Cambio de domicilio. Diferencia con la sede social. Alcances. Notificaciones (art. 153). Domicilio especial: concepto; diferencia con el general; domicilio contractual o de elección (art. 75); naturaleza, modalidades, formas de constitución, cambios, subsistencia, efectos (art. 78); transmisibilidad.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIDAD 8 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">08</div>
+        <div>
+          <div class="unit-title">Desaparición de la Persona — Ausencia y Fallecimiento Presunto</div>
+          <div class="unit-subtitle">Ausencia simple, presunción de fallecimiento, Ley 24.321</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 1</div>
+            <div class="topic-title">Ausencia Simple</div>
+            <div class="topic-body">Plurisignificación de "ausente". Personas desaparecidas de su domicilio dejando bienes abandonados. El juicio de simple ausencia. Fines del proceso (art. 79). Legitimación (art. 80). Competencia (art. 81). Procedimiento (art. 82). Prueba de hechos positivos y negativos. Facultades del defensor y del administrador provisorio (arts. 82 y 83). Sentencia y publicidad. Efectos de la sentencia, el curador de bienes (art. 83). Conclusión de la curatela (art. 84). Capacidad del ausente durante el juicio y después de la sentencia. Influencia del juicio de simple ausencia sobre el de fallecimiento presunto. Régimen especial de la Ley 24.321 sobre desaparición forzada (arts. 1 y 7).</div>
+            <div class="example-box">
+              <div class="example-label">🔍 Ejemplo real</div>
+              <div class="example-text">Un empresario viaja al exterior y no da señales de vida por meses, dejando su empresa sin dirección. Sus socios inician el proceso de ausencia simple para designar un curador de bienes que administre la empresa mientras tanto.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 79-84</span><span class="law-tag">Ley 24.321</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 2</div>
+            <div class="topic-title">Presunción de Fallecimiento</div>
+            <div class="topic-body">Origen histórico. Fines del proceso (arts. 85 y 86). <strong>Caso ordinario</strong> (art. 85): ausencia de 3 años. <strong>Casos extraordinarios</strong> (art. 86): naufragio, accidente aéreo, catástrofe (2 años); participación en acción de guerra (3 años). Competencia (art. 87). Prueba de hechos negativos y positivos. Designación de defensor y curador a los bienes. Citación por edictos (art. 88). Facultades del curador <em>ad-bona</em>. Sentencia (art. 89). Su contenido respecto al día presuntivo en cada caso. El testamento, inventario, los bienes, la prenotación, su finalidad y la publicidad (arts. 91 y 92). Reaparición en este período del fallecido presunto.</div>
+            <div class="example-box">
+              <div class="example-label">✈ Ejemplo real</div>
+              <div class="example-text">Un pasajero del vuelo ARA San Juan desaparece en 1998: caso ordinario — 3 años de ausencia. Uno del ARA San Juan (submarino): desaparición en naufragio — solo 2 años para pedir presunción de fallecimiento (art. 86 inc. b CCyCN).</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 85</span><span class="law-tag">Art. 86</span><span class="law-tag">Art. 89</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 3–4</div>
+            <div class="topic-title">Efectos de la Sentencia y Diferencias</div>
+            <div class="topic-body">Efectos de la sentencia de fallecimiento presunto: sobre el matrimonio (art. 435 inc. b), la sociedad conyugal (art. 476) y los bienes (art. 92). Capacidad del fallecido presunto. Diferencias entre el supuesto de no encontrarse el cadáver (art. 98 últ. párr.), con los conmorientes (art. 95) y el fallecimiento presunto.</div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 5–6</div>
+            <div class="topic-title">Fin de la Existencia y Extinción de Relaciones Jurídicas</div>
+            <div class="topic-body"><strong>Fin de la existencia</strong>: principio general (art. 93). Muerte natural: concepto, comprobación (art. 94). Reglas especiales de la Ley 24.193. Análisis de la <strong>Ley 26.472</strong> de muerte digna. La muerte civil: supresión. <strong>Extinción de las relaciones jurídicas por muerte</strong>: principio y excepciones; derechos patrimoniales, extrapatrimoniales y atributos de la personalidad. Derechos inherentes a la persona (arts. 398, 776, 881, 2280).</div>
+            <div class="example-box">
+              <div class="example-label">💙 Ejemplo real</div>
+              <div class="example-text">La obligación alimentaria se extingue con la muerte del alimentante (art. 539 CCyCN — inherente a la persona). En cambio, las deudas contractuales (art. 2280) se transmiten a los herederos — no se extinguen con la muerte.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 93</span><span class="law-tag">Art. 94</span><span class="law-tag">Ley 24.193</span><span class="law-tag">Ley 26.472</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIDAD 9 -->
+  <div class="unit-section reveal">
+    <div class="unit-header" onclick="toggleUnit(this)">
+      <div class="unit-header-left">
+        <div class="unit-number">09</div>
+        <div>
+          <div class="unit-title">Prueba del Estado Civil — Registros, Publicidad e Información</div>
+          <div class="unit-subtitle">Registro Civil, partidas, inscripciones, registros patrimoniales</div>
+        </div>
+      </div>
+      <button class="unit-toggle">+</button>
+    </div>
+    <div class="unit-content">
+      <div class="unit-content-inner">
+        <div class="topics-grid">
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 1</div>
+            <div class="topic-title">Registro del Estado Civil y Capacidad</div>
+            <div class="topic-body">Análisis del CCyCN (arts. 96 a 99) y de la <strong>Ley 26.413</strong>. Carácter local y público de los registros. Normas de forma que la autoridad local puede dictar. Organización: inscripciones y personas obligadas. Las notas de referencia. Número mínimo de libros obligatorios; libros facultativos. Medios para la doble registración, conservación, reposición, reconstrucción. Las <strong>partidas</strong>: concepto, evolución histórica, naturaleza y contenido. La partida como medio de prueba: diferencia entre testimonio, copia, certificado y libreta de familia. Fuerza probatoria, diferente valor según otras leyes.</div>
+            <div class="example-box">
+              <div class="example-label">📋 Ejemplo real</div>
+              <div class="example-text">Para heredar, la sucesión necesita la partida de defunción del causante y las partidas de nacimiento de los herederos. Son instrumentos públicos (art. 289 CCyCN): hacen plena fe hasta que se demuestre su falsedad.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 96-99</span><span class="law-tag">Ley 26.413</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 2</div>
+            <div class="topic-title">Disposiciones Legales sobre la Prueba del Nacimiento</div>
+            <div class="topic-body">Prueba del nacimiento, defunción y capacidad, restricciones a su ejercicio e incapacidad. Sistema de la Ley 26.413. La prueba supletoria: requisitos positivos y negativos; medios de prueba. Determinación de la edad: valor del dictamen de peritos.</div>
+            <div class="example-box">
+              <div class="example-label">🔬 Ejemplo real</div>
+              <div class="example-text">Un inmigrante sin documentación no puede probar su edad con partida de nacimiento. En ese caso, se recurre a la prueba supletoria: examen médico forense (determinación ósea) y testigos — el juez fija la edad con esas pruebas.</div>
+            </div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 3</div>
+            <div class="topic-title">Modificación de las Inscripciones — Nulidad y Anulabilidad de Partidas</div>
+            <div class="topic-body"><strong>Principio de inmutabilidad</strong>; excepciones y procedimiento. Oponibilidad de las inscripciones a terceros (Ley 26.413). Nulidad y anulabilidad de las partidas: reglas propias y generales; concepto de "partes esenciales" de la partida; hipótesis; procedimiento; partes; prueba y recursos. Art. 1, Ley 26.413. Rectificación administrativa de partidas (art. 96; remisión a la legislación especial). Rectificación judicial; procedimiento; partes; prueba. <strong>Rectificación del género e identidad</strong> (Ley 26.743).</div>
+            <div class="example-box">
+              <div class="example-label">🏳️‍⚧️ Ejemplo real</div>
+              <div class="example-text">Una persona trans rectifica el sexo y nombre en su partida de nacimiento bajo la Ley 26.743. Esa rectificación produce efectos <em>ex tunc</em> (desde el principio) — todas las inscripciones registrales se actualizan.</div>
+            </div>
+            <div style="margin-top:0.8rem;"><span class="law-tag">Art. 96</span><span class="law-tag">Ley 26.413</span><span class="law-tag">Ley 26.743</span></div>
+          </div>
+
+          <div class="topic-card">
+            <div class="topic-num">Tema 5</div>
+            <div class="topic-title">Información y Publicidad del Derecho — Registros</div>
+            <div class="topic-body">Concepto, finalidad. Los Registros: función. La publicidad y la fe pública. Competencia para legislar. Registros patrimoniales y no patrimoniales. Inscripciones declarativas y constitutivas. Ejemplos detallados.</div>
+            <div class="example-box">
+              <div class="example-label">🏘 Ejemplo real</div>
+              <div class="example-text">La venta de un inmueble requiere inscripción en el Registro de la Propiedad Inmueble. Hasta que no se inscribe, la escritura no es oponible a terceros (efecto <em>declarativo</em>). En cambio, la constitución de una hipoteca tiene efecto <em>constitutivo</em>: nace con la inscripción.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /m4 -->
+
+</div><!-- /section-container -->
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem;">Teoría de la Relación Jurídica y Derecho de la Persona</p>
+  <p>Programa de Estudio · <strong>Cátedra "B"</strong> · Módulos I — IV · 9 Unidades</p>
+  <p style="margin-top:1rem;font-size:0.7rem;color:rgba(168,184,208,0.4);">Código Civil y Comercial de la Nación · Ley 26.994 · Argentina</p>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.unit-header,.topic-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    cursor.style.background = '#E8C97A';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursor.style.background = 'var(--gold)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+  });
+});
+
+// ─── PARTICLES ───
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${Math.random() * 3 + 1}px;
+    height: ${Math.random() * 3 + 1}px;
+    animation-duration: ${Math.random() * 15 + 10}s;
+    animation-delay: ${Math.random() * 10}s;
+    opacity: ${Math.random() * 0.5};
+  `;
+  particlesContainer.appendChild(p);
+}
+
+// ─── PROGRESS BAR ───
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  progressBar.style.width = scrolled + '%';
+  // Navbar
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ─── UNIT TOGGLE ───
+function toggleUnit(header) {
+  const content = header.nextElementSibling;
+  const btn = header.querySelector('.unit-toggle');
+  const isOpen = content.classList.contains('open');
+  content.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+}
+
+// ─── MODULE SWITCH ───
+function showModule(id, btn) {
+  document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mod-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  // Re-trigger reveal for newly shown module
+  observeReveal();
+}
+
+// ─── SCROLL REVEAL ───
+function observeReveal() {
+  const reveals = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+}
+observeReveal();
+
+// ─── SEARCH ───
+function searchTopics(query) {
+  const q = query.toLowerCase().trim();
+  const cards = document.querySelectorAll('.topic-card, .topic-full');
+  if (!q) {
+    cards.forEach(c => c.style.display = '');
+    return;
+  }
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+  // Auto-open units with matches
+  document.querySelectorAll('.unit-section').forEach(unit => {
+    const hasVisible = [...unit.querySelectorAll('.topic-card, .topic-full')].some(c => c.style.display !== 'none');
+    if (q && hasVisible) {
+      const content = unit.querySelector('.unit-content');
+      const btn = unit.querySelector('.unit-toggle');
+      if (content) { content.classList.add('open'); btn.classList.add('open'); }
+    }
+  });
+}
+
+// ─── KEYBOARD NAV ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('searchInput').value = '';
+    searchTopics('');
+  }
+});
+
+// Open first unit by default in each module
+document.querySelectorAll('.unit-section').forEach((unit, i) => {
+  if (i === 0) {
+    const content = unit.querySelector('.unit-content');
+    const btn = unit.querySelector('.unit-toggle');
+    content.classList.add('open');
+    btn.classList.add('open');
+  }
+});
+</script>
+</body>
+</html>
